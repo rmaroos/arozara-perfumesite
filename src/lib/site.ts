@@ -133,7 +133,8 @@ export type Product = {
 };
 
 export const BEST_SELLERS: Product[] = ([
-  { id: "p1", name: "Classic Blush EDT Eau Mist", volume: "100 ml", price: 15000, image: "p1" },
+  { id: "p1", name: "Classic Blush EDT Eau Mist", volume: "100 ml", price: 15000, image: "p1",
+    notes: { top: ["Bergamot", "Pear"], heart: ["Rose", "Jasmine"], base: ["White musk", "Cedar"] } },
   { id: "p2", name: "Club De Nuit Intense EDP", volume: "100 ml", price: 15000, image: "p2" },
   { id: "p3", name: "Gucci Bloom Rose EDP", brand: "gucci", volume: "100 ml", price: 15000, image: "p3" },
   { id: "p4", name: "Revolution Noir Intense EDT", price: 15000, image: "p4" },
