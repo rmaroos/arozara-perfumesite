@@ -176,7 +176,7 @@ export default function SprayStage({ bottle }: { bottle: string }) {
       <canvas ref={canvasRef} className="hero-mist" aria-hidden />
       <div className="stage">
         <button ref={buttonRef} type="button" className="stage-bottle" onContextMenu={(e) => e.preventDefault()} aria-label="Spray the bottle">
-          <Image src={bottle} alt="" fill preload draggable={false} sizes="(max-width: 900px) 60vw, 34vw" />
+          <Image src={bottle} alt="" fill preload draggable={false} sizes="(max-width: 900px) 92vw, 34vw" />
         </button>
         <p className="stage-hint" aria-hidden>Hold to spray</p>
       </div>
