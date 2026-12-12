@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
 import Media from "@/components/Media";
+import PromiseSection from "@/components/PromiseSection";
 import Reveal from "@/components/Reveal";
 import Hero from "@/components/home/Hero";
 import { ProductSection, SectionHead } from "@/components/home/Section";
@@ -78,20 +79,14 @@ export default function Home() {
 
       <ProductSection eyebrow="Just In" title="New Arrivals" href="/shop?list=new" items={NEW_ARRIVALS} />
 
-      <section className="promise">
-        <Reveal>
-          <p className="eyebrow">Our Promise</p>
-          <h2>Authenticity, Without Compromise.</h2>
-        </Reveal>
-        <Reveal delay={120}>
-          <p className="lead">We sell genuine fragrances from established houses, and we describe them plainly.</p>
-          <dl>
-            <div><dt>Genuine fragrances</dt><dd>Original perfumes from their brands. No imitations presented as the real thing.</dd></div>
-            <div><dt>Transparent details</dt><dd>Brand, size and price are shown as we have them, so you know what you are choosing.</dd></div>
-            <div><dt>Independent retailer</dt><dd>We curate across brands. Listing a brand does not mean we are affiliated with or authorised by it.</dd></div>
-          </dl>
-        </Reveal>
-      </section>
+      <PromiseSection
+        lead="We sell genuine fragrances from established houses, and we describe them plainly."
+        items={[
+          { icon: "genuine", title: "Genuine fragrances", text: "Original perfumes from their brands. No imitations presented as the real thing." },
+          { icon: "details", title: "Transparent details", text: "Brand, size and price are shown as we have them, so you know what you are choosing." },
+          { icon: "independent", title: "Independent retailer", text: "We curate across brands. Listing a brand does not mean we are affiliated with or authorised by it." },
+        ]}
+      />
 
       <section className="discovery">
         <SectionHead eyebrow="Fragrance Discovery" title="Which one are you today?" />

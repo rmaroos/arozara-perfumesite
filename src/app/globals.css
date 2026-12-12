@@ -176,12 +176,44 @@ h1 { font-weight: var(--w-light); }
 }
 
 /* authenticity */
-.promise { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(3rem, 8vw, 9rem); margin-top: var(--space); padding: var(--space) var(--pad); background: #f1ece5; }
-.promise h2 { font-weight: var(--w-light); font-size: var(--fs-feature); line-height: 1.08; margin-top: 1.25rem; }
+.promise { margin-top: var(--space); padding: var(--space) var(--pad); text-align: center; background: #f1ece5; }
+.promise h2 { font-weight: var(--w-light); font-size: var(--fs-h2); line-height: 1.15; margin-top: .75rem; }
 .lead { font-size: 1.125rem; margin-bottom: 2rem; }
-.promise dl > div { border-top: 1px solid #d8cfc2; padding: 1.25rem 0; }
-.promise dt { font-family: var(--display); font-size: var(--fs-h3); }
-.promise dd { margin-top: .375rem; font-size: var(--fs-ui); color: var(--muted); }
+.promise .lead { max-width: 34rem; margin: 1rem auto 0; font-size: var(--fs-ui); color: var(--muted); }
+.promise dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 68rem; margin: clamp(2.5rem, 5vw, 4rem) auto 0; }
+.promise dl > div { display: grid; justify-items: center; align-content: start; padding-inline: 1rem; }
+.promise-icon { display: grid; place-items: center; width: 5rem; height: 5rem; border: 1px solid rgb(138 106 59 / .4); border-radius: 50%; background: rgb(255 255 255 / .55); color: var(--gold); }
+.promise dt { margin-top: 1.25rem; font-family: var(--display); font-size: var(--fs-h3); }
+.promise dd { max-width: 18rem; margin: .5rem 0 0; font-size: var(--fs-ui); color: var(--muted); }
+@media (max-width: 760px) {
+  .promise { margin-top: 3.5rem; padding-block: 2.5rem; }
+  .promise h2 { margin-top: .5rem; font-size: 1.625rem; }
+  .promise .lead { margin-top: .625rem; font-size: .875rem; }
+  .promise dl { grid-template-columns: 1fr; gap: 1.125rem; margin-top: 1.75rem; }
+  .promise dl > div { grid-template-columns: 2.75rem 1fr; column-gap: .875rem; justify-items: start; padding: 0; text-align: left; }
+  .promise-icon { grid-row: span 2; width: 2.75rem; height: 2.75rem; }
+  .promise dt { margin: 0; font-size: 1.125rem; }
+  .promise dd { max-width: none; margin-top: .125rem; font-size: .8125rem; line-height: 1.45; }
+}
+
+.promise-icon svg { width: 2.75rem; height: 2.75rem; overflow: visible; }
+.a-draw { stroke-dasharray: 1; animation: icon-draw 3s ease-in-out infinite; }
+.a-swing { transform-origin: 17px 17px; animation: icon-swing 3s ease-in-out infinite; }
+.a-hop { animation: icon-hop 2.4s ease-in-out infinite; }
+.a-hop:nth-of-type(3) { animation-delay: .2s; }
+.a-hop:nth-of-type(4) { animation-delay: .4s; }
+.a-lift { transform-origin: 24px 20px; animation: icon-lift 3s ease-in-out infinite; }
+.a-dot { animation: icon-dot 1.4s ease-in-out infinite; }
+.a-dot:nth-of-type(3) { animation-delay: .2s; }
+.a-dot:nth-of-type(4) { animation-delay: .4s; }
+@keyframes icon-draw { 0% { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 1; } 40%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes icon-swing { 0%, 60%, 100% { rotate: 0deg; } 10% { rotate: 18deg; } 22% { rotate: -14deg; } 34% { rotate: 9deg; } 46% { rotate: -4deg; } }
+@keyframes icon-hop { 0%, 55%, 100% { translate: 0 0; } 25% { translate: 0 -5px; } }
+@keyframes icon-lift { 0%, 65%, 100% { translate: 0 0; rotate: 0deg; } 25%, 45% { translate: 0 -5px; rotate: -8deg; } }
+@keyframes icon-dot { 0%, 60%, 100% { translate: 0 0; opacity: .35; } 30% { translate: 0 -4px; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .promise-icon * { animation: none; } }
+
+@media (max-width: 760px) { .promise-icon svg { width: 1.75rem; height: 1.75rem; } }
 
 /* discovery */
 .discovery { padding: var(--space) var(--pad) 0; }
@@ -425,7 +457,6 @@ body::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; ri
 @media (max-width: 900px) {
   .hero { min-height: 85svh; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem .75rem; }
-  .promise { grid-template-columns: 1fr; }
   .checkout { grid-template-columns: minmax(0, 1fr); }
   .checkout aside { position: static; max-height: none; }
   .checkout fieldset { padding: 1.125rem; }

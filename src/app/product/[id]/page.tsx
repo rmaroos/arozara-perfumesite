@@ -10,6 +10,7 @@ import Purchase from "@/components/product/Purchase";
 import RecentlyViewed from "@/components/product/RecentlyViewed";
 import Tabs from "@/components/product/Tabs";
 import { findImage } from "@/lib/images";
+import PromiseSection from "@/components/PromiseSection";
 import { INFO_PAGES } from "@/lib/pages";
 import { concentrationOf, relatedTo, variantsOf } from "@/lib/product";
 import { BRANDS, CATEGORIES, FAMILIES, PRODUCTS, type Product } from "@/lib/site";
@@ -176,17 +177,14 @@ async function ProductView({ params }: Pick<PageProps<"/product/[id]">, "params"
         </div>
       </section>
 
-      <section id="authenticity" className="promise">
-        <div>
-          <p className="eyebrow">Our Promise</p>
-          <h2>Authenticity, Without Compromise.</h2>
-        </div>
-        <dl>
-          <div><dt>Genuine fragrances</dt><dd>Original perfumes from their brands. We are an independent retailer and do not claim to be authorised by the brands we list.</dd></div>
-          <div><dt>Packaging</dt><dd>Brands update their designs, so packaging may differ slightly from the photographs.</dd></div>
-          <div><dt>Customer support</dt><dd>Questions about a bottle, an order or a return? <Link href="/contact">Contact us</Link>.</dd></div>
-        </dl>
-      </section>
+      <PromiseSection
+        id="authenticity"
+        items={[
+          { icon: "genuine", title: "Genuine fragrances", text: "Original perfumes from their brands. We are an independent retailer and do not claim to be authorised by the brands we list." },
+          { icon: "packaging", title: "Packaging", text: "Brands update their designs, so packaging may differ slightly from the photographs." },
+          { icon: "support", title: "Customer support", text: <>Questions about a bottle, an order or a return? <Link href="/contact">Contact us</Link>.</> },
+        ]}
+      />
 
       <section className="section">
         <div className="section-head"><h2>You May Also Like</h2></div>
