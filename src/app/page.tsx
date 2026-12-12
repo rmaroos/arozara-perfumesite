@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
 import Media from "@/components/Media";
@@ -6,6 +7,7 @@ import Hero from "@/components/home/Hero";
 import { ProductSection, SectionHead } from "@/components/home/Section";
 import Reviews from "@/components/home/Reviews";
 import Instagram from "@/components/home/Instagram";
+import { findImage } from "@/lib/images";
 import { BEST_SELLERS, BRANDS, CATEGORIES, COLLECTIONS, FAMILIES, NEW_ARRIVALS } from "@/lib/site";
 
 export default function Home() {
@@ -36,9 +38,11 @@ export default function Home() {
               <Link href={`/shop?category=${c.slug}`} className="category">
                 <div className="category-img">
                   <Media id={c.image} alt={c.alt} position={c.position} fillParent sizes="(max-width: 760px) 100vw, 33vw" />
+                  <div className="category-copy">
+                    <h3>{c.label}</h3>
+                    <i aria-hidden>→</i>
+                  </div>
                 </div>
-                <h3>{c.label}</h3>
-                <span className="link">Shop {c.label}</span>
               </Link>
             </Reveal>
           ))}
@@ -58,14 +62,18 @@ export default function Home() {
       <section className="section">
         <SectionHead eyebrow="Explore by Fragrance Family" title="Follow the notes you love" />
         <div className="families">
-          {FAMILIES.map((f, i) => (
-            <Reveal key={f.slug} delay={i * 60}>
-              <Link href={`/shop?family=${f.slug}`} className="family" style={{ background: f.tone }}>
-                <h3>{f.label}</h3>
-                <p>{f.note}</p>
-              </Link>
-            </Reveal>
-          ))}
+          {FAMILIES.map((f, i) => {
+            const photo = findImage(`family-${f.slug}`);
+            return (
+              <Reveal key={f.slug} delay={i * 60}>
+                <Link href={`/shop?family=${f.slug}`} className="family" style={{ background: f.tone }}>
+                  {photo && <Image src={photo} alt="" fill sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 17vw" />}
+                  <h3>{f.label}</h3>
+                  <p>{f.note}</p>
+                </Link>
+              </Reveal>
+            );
+          })}
         </div>
       </section>
 

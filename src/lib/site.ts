@@ -32,9 +32,9 @@ export const BRANDS = [
 ] as const;
 
 export const CATEGORIES = [
-  { slug: "him", label: "For Him", image: "collageTop", position: "50% 30%", alt: "Man holding a white perfume bottle over one eye" },
-  { slug: "her", label: "For Her", image: "collageLeft", position: "50% 30%", alt: "Woman holding a white perfume bottle over one eye" },
-  { slug: "unisex", label: "Unisex", image: "collageBottom", position: "30% 50%", alt: "Amber perfume bottle on a stone plinth" },
+  { slug: "him", label: "For Him", image: "category-him", position: "50% 30%", alt: "Man holding a white perfume bottle over one eye" },
+  { slug: "her", label: "For Her", image: "category-her", position: "50% 30%", alt: "Woman holding a white perfume bottle over one eye" },
+  { slug: "unisex", label: "Unisex", image: "category-unisex", position: "50% 30%", alt: "Man and woman holding one white perfume bottle between them" },
 ] as const;
 
 export const FAMILIES = [
