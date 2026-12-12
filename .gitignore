@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# licensed font files: keep out of the public repository
+/public/fonts/
+
+# design reference, not part of the site
+/Reference Image.jpg
