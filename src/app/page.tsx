@@ -52,7 +52,6 @@ export default function Home() {
       <ProductSection eyebrow="Most Loved" title="Best Sellers" href="/shop?list=best" items={BEST_SELLERS} />
 
       <section className="editorial">
-        <Media id="story" alt="Perfume bottles on dark marble with rose petals and amber" fillParent sizes="100vw" />
         <Reveal className="editorial-copy">
           <h2>Every Fragrance Tells a Different Story.</h2>
           <Link href="/shop" className="btn light">Shop Fragrances</Link>

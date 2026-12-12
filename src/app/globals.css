@@ -140,9 +140,15 @@ h1 { font-weight: var(--w-light); }
 .tag { position: absolute; z-index: 2; top: .75rem; left: .75rem; padding: .375rem .75rem; background: #9b2c1f; color: #fff; font-size: var(--fs-label); font-weight: var(--w-medium); letter-spacing: .12em; text-transform: uppercase; pointer-events: none; }
 
 /* editorial */
-.editorial { position: relative; margin-top: var(--space); min-height: clamp(28rem, 48vw, 46rem); display: grid; place-items: center; background: var(--night); color: #f7f1e8; text-align: center; }
-.editorial > .media { position: absolute; inset: 0; }
-.editorial::after { content: ""; position: absolute; inset: 0; background: rgba(15,8,3,.5); }
+.editorial { position: relative; isolation: isolate; overflow: hidden; margin-top: var(--space); min-height: clamp(24rem, 34vw, 32rem); display: grid; place-items: center; color: #f7f1e8; text-align: center;
+  background: radial-gradient(45% 70% at 12% 0%, rgb(204 134 66 / .34), transparent), radial-gradient(45% 70% at 90% 100%, rgb(226 128 128 / .3), transparent), var(--night); }
+/* gold botanical tile; screen blending drops its black background */
+.editorial::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/images/pattern.webp") center / 32rem; mix-blend-mode: screen; opacity: .42; animation: notes-drift 60s linear infinite;
+  -webkit-mask-image: radial-gradient(52% 60% at 50% 50%, rgb(0 0 0 / .1) 45%, #000 100%); mask-image: radial-gradient(52% 60% at 50% 50%, rgb(0 0 0 / .1) 45%, #000 100%); }
+.editorial::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(0 0 0 / .28); }
+@keyframes notes-drift { to { background-position: calc(50% + 32rem) 50%; } }
+@media (max-width: 760px) { .editorial::before { background-size: 20rem; -webkit-mask-image: linear-gradient(#000, rgb(0 0 0 / .08) 28% 72%, #000); mask-image: linear-gradient(#000, rgb(0 0 0 / .08) 28% 72%, #000); animation: none; } }
+@media (prefers-reduced-motion: reduce) { .editorial::before { animation: none; } }
 .editorial-copy { position: relative; z-index: 1; padding: 3rem var(--pad); }
 .editorial h2 { font-weight: var(--w-light); font-size: var(--fs-feature); line-height: 1.08; max-width: 14em; margin: 0 auto 2.5rem; }
 
