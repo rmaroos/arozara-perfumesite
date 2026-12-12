@@ -5,6 +5,7 @@ import Media from "@/components/Media";
 import PromiseSection from "@/components/PromiseSection";
 import Reveal from "@/components/Reveal";
 import Hero from "@/components/home/Hero";
+import MoodPicker from "@/components/home/MoodPicker";
 import { ProductSection, SectionHead } from "@/components/home/Section";
 import Reviews from "@/components/home/Reviews";
 import Instagram from "@/components/home/Instagram";
@@ -90,19 +91,9 @@ export default function Home() {
 
       <section className="discovery">
         <SectionHead eyebrow="Fragrance Discovery" title="Which one are you today?" />
-        <ol>
-          {COLLECTIONS.map((c, i) => (
-            <li key={c.slug}>
-              <Reveal delay={i * 70}>
-                <Link href={`/shop?collection=${c.slug}`}>
-                  <h3>{c.label}</h3>
-                  <p>{c.note}</p>
-                  <span className="link">Discover</span>
-                </Link>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
+        <Reveal>
+          <MoodPicker moods={COLLECTIONS.map((c) => ({ ...c, photo: findImage(`discovery-${c.slug}`) }))} />
+        </Reveal>
       </section>
 
       <Reviews />

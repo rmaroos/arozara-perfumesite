@@ -215,14 +215,35 @@ h1 { font-weight: var(--w-light); }
 
 @media (max-width: 760px) { .promise-icon svg { width: 2.125rem; height: 2.125rem; } }
 
-/* discovery */
+/* discovery: pick a personality, the picture follows */
 .discovery { padding: var(--space) var(--pad) 0; }
-.discovery ol { border-top: 1px solid var(--line); }
-.discovery li { border-bottom: 1px solid var(--line); }
-.discovery a { display: grid; grid-template-columns: 1.2fr 1.5fr auto; gap: 1rem 2rem; align-items: center; padding: 2rem 0; transition: padding .4s, background .4s; }
-.discovery a:hover { padding-inline: 1.25rem; background: #f1ece5; }
-.discovery h3 { font-weight: var(--w-light); font-size: clamp(1.75rem, 3.5vw, 3rem); }
-.discovery p { color: var(--muted); font-size: var(--fs-body); }
+.mood { display: grid; grid-template-columns: minmax(0, 28rem) minmax(0, 30rem); justify-content: center; align-items: center; gap: clamp(2rem, 6vw, 6rem); }
+.mood-stage { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+.mood-art { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .7s, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.mood-art.on { opacity: 1; transform: none; }
+.mood-art img { object-fit: cover; }
+.mood-art.minimalist { background: linear-gradient(160deg, #efe9e0, #bdb2a3); }
+.mood-art.romantic { background: linear-gradient(160deg, #f2c9c4, #8f5853); }
+.mood-art.sophisticate { background: linear-gradient(160deg, #6b5138, #17100a); }
+.mood-art.adventurer { background: linear-gradient(160deg, #f0c27a, #2f6a66); }
+.mood-choices { display: grid; border-top: 1px solid var(--line); }
+.mood-choices button { display: flex; align-items: center; gap: 1rem; min-height: 4.5rem; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; font-family: var(--display); font-weight: var(--w-light); font-size: clamp(1.625rem, 2.6vw, 2.25rem); color: var(--muted); cursor: pointer; transition: color .3s; }
+.mood-choices button::before { content: ""; width: 0; height: 1px; margin-right: -1rem; background: var(--gold); transition: width .4s, margin .4s; }
+.mood-choices button[aria-pressed="true"] { color: var(--ink); }
+.mood-choices button[aria-pressed="true"]::before { width: 2rem; margin-right: 0; }
+.mood-choices button:hover { color: var(--ink); }
+.mood-panel p { margin: 1.5rem 0; min-height: 3em; color: var(--muted); }
+@media (max-width: 900px) {
+  .mood { grid-template-columns: minmax(0, 28rem); gap: 1rem; text-align: center; }
+  .mood-stage { aspect-ratio: 1; }
+  .mood-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; border: 0; }
+  .mood-choices button { justify-content: center; min-height: 3rem; border: 1px solid var(--line); text-align: center; font-size: 1.0625rem; }
+  .mood-choices button::before { display: none; }
+  .mood-choices button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .mood-panel p { margin: 1rem 0; font-size: .9375rem; }
+  .mood-panel .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .mood-art { transform: none; transition: none; } }
 
 /* reviews */
 .reviews { columns: 3 18rem; column-gap: 3rem; }
@@ -479,8 +500,6 @@ body::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; ri
   .sticky-bar .btn { padding: 0 1.25rem; }
   .pdp ~ .footer { padding-bottom: 7rem; }
   .categories { grid-template-columns: 1fr; gap: 2.5rem; }
-  .discovery a { grid-template-columns: 1fr; gap: .75rem; }
-  .discovery a span { justify-self: start; }
 }
 @media (max-width: 480px) {
   .header-bar { padding: 0 .75rem; gap: 0; }
@@ -528,7 +547,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .categories { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); scroll-padding-inline: var(--pad); scrollbar-width: none; }
   .categories > div { flex: 0 0 74%; scroll-snap-align: start; }
   .editorial { min-height: 26rem; }
-  .discovery a { padding: 1.5rem 0; }
   /* one round add button, so the bottle stays visible */
   .quick-add { left: auto; right: .5rem; bottom: .5rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; font-size: 0; box-shadow: 0 .25rem .75rem rgba(0,0,0,.2); opacity: 1; transform: none; }
   .quick-add::before { content: "+"; font-size: 1.5rem; font-weight: var(--w-regular); }
@@ -577,13 +595,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .brand-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .brand-index a { height: 6.5rem; padding: 0 .5rem; }
   .card-row { flex-direction: column; align-items: center; gap: .125rem; }
-  .discovery ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 1px solid var(--line); }
-  .discovery li { border-right: 1px solid var(--line); }
-  .discovery li > div { height: 100%; }
-  .discovery a { height: 100%; align-content: start; padding: 1.25rem .875rem; }
-  .discovery a:hover { padding-inline: .875rem; }
-  .discovery h3 { font-size: 1.375rem; }
-  .discovery p { font-size: var(--fs-ui); }
   .about-img { aspect-ratio: 1; }
   .newsletter { padding-block: 3rem; }
   .footer { padding-top: 3rem; row-gap: 1.5rem; }
