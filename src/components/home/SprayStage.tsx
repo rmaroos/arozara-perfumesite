@@ -37,7 +37,7 @@ export default function SprayStage({ bottle }: { bottle: string }) {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !button || !hero || !ctx || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const dots = [softDot("184 142 76"), softDot("208 170 104"), softDot("226 196 140")];
+    const dots = [softDot("204 134 66"), softDot("226 128 128"), softDot("236 184 112")];
     let drops: Drop[] = [];
     let frame = 0;
     let last = 0;
@@ -105,7 +105,7 @@ export default function SprayStage({ bottle }: { bottle: string }) {
           const r = d.size * (1 + twinkle * 2);
           ctx.globalAlpha = (1 - t) * (0.3 + twinkle * 0.7);
           // a four-point sparkle with pinched sides
-          ctx.fillStyle = "rgb(170 126 56)";
+          ctx.fillStyle = "rgb(196 138 50)";
           ctx.beginPath();
           ctx.moveTo(d.x, d.y - r * 1.5);
           ctx.quadraticCurveTo(d.x, d.y, d.x + r, d.y);
