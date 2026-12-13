@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import BrandLogo from "@/components/BrandLogo";
 import Media from "@/components/Media";
 import PromiseSection from "@/components/PromiseSection";
@@ -8,7 +9,7 @@ import Hero from "@/components/home/Hero";
 import MoodPicker from "@/components/home/MoodPicker";
 import { ProductSection, SectionHead } from "@/components/home/Section";
 import Reviews from "@/components/home/Reviews";
-import Instagram from "@/components/home/Instagram";
+import GoogleReviews from "@/components/home/GoogleReviews";
 import Offers from "@/components/home/Offers";
 import { findImage } from "@/lib/images";
 import { BEST_SELLERS, BRANDS, CATEGORIES, COLLECTIONS, FAMILIES, NEW_ARRIVALS } from "@/lib/site";
@@ -108,7 +109,9 @@ export default function Home() {
       </section>
 
       <Reviews />
-      <Instagram />
+      <Suspense fallback={null}>
+        <GoogleReviews />
+      </Suspense>
     </main>
   );
 }

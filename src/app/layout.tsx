@@ -5,6 +5,7 @@ import { findImage } from "@/lib/images";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { StoreProvider } from "@/components/Store";
+import ScrollEffects from "@/components/ScrollEffects";
 import { BRAND, CATEGORIES, PRODUCTS } from "@/lib/site";
 import "./globals.css";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteHeader tiles={tiles} />
           {children}
           <SiteFooter />
+          <ScrollEffects />
         </StoreProvider>
       </body>
     </html>
