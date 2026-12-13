@@ -92,7 +92,7 @@ export default function Home() {
       <section className="discovery">
         <SectionHead eyebrow="Fragrance Discovery" title="Which one are you today?" />
         <Reveal>
-          <MoodPicker moods={COLLECTIONS.map((c) => ({ ...c, photo: findImage(`discovery-${c.slug}`) }))} />
+          <MoodPicker moods={COLLECTIONS.map((c) => ({ ...c, photo: findImage(c.slug, "Moods") }))} />
         </Reveal>
       </section>
 
