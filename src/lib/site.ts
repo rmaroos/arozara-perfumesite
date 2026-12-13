@@ -52,8 +52,6 @@ export const OFFERS = [
   { slug: "discounts", title: "Special Offers & Discounts", cta: "Shop now", href: "/shop?list=sale" },
   { slug: "campaigns", title: "Limited-Time Campaigns", cta: "Shop now", href: "/shop" },
   { slug: "bundles", title: "Exclusive Bundles & Gift Sets", cta: "Shop now", href: "/shop" },
-  { slug: "delivery", title: "Free Delivery Promotions", cta: "Learn more", href: "/shipping" },
-  { slug: "arrivals", title: "New Arrivals", cta: "Shop now", href: "/shop?list=new" },
 ] as const;
 
 export const COLLECTIONS = [
