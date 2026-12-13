@@ -9,6 +9,8 @@ const info = (slugs: string[]) =>
 
 export default function SiteFooter() {
   const social = SOCIAL.filter((s) => s.href);
+  // the place the map shows; this does not put an address on the contact page
+  const mapQuery = "Mavadippalli, Ampara, Sri Lanka";
   return (
     <>
       <Newsletter />
@@ -16,6 +18,13 @@ export default function SiteFooter() {
         <div className="f-brand">
           <Logo invert />
           <p>A multi-brand fragrance boutique in Sri Lanka.</p>
+          <div className="f-map">
+            <iframe title="Map" loading="lazy" src={`https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`} />
+            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`} target="_blank" rel="noreferrer">
+              <span>Mavadippalli, Ampara</span>
+              <span aria-hidden="true">Open in Maps →</span>
+            </a>
+          </div>
         </div>
         <nav aria-label="Shop">
           <h2>Shop</h2>
