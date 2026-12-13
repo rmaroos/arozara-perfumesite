@@ -15,7 +15,7 @@ export default function Instagram() {
   const url = SOCIAL.find((s) => s.label === "Instagram")?.href;
   return (
     <section className="instagram">
-      <SectionHead eyebrow="Instagram" title="From the boutique" />
+      <SectionHead title="From the boutique" />
       <Reveal className="gallery">
         {GALLERY.map((g) => (
           <div key={g.id}>

@@ -8,6 +8,9 @@ export function variantsOf(p: Product): Variant[] {
   return p.sizes.map((s) => ({ ...s, key: s.volume === p.volume ? p.id : `${p.id}@${s.volume}` }));
 }
 
+/** True when any size is priced below its stated original price. */
+export const onSale = (p: Product) => variantsOf(p).some((v) => v.originalPrice !== undefined && v.originalPrice > v.price);
+
 export const defaultVariant = (p: Product) => variantsOf(p).find((v) => v.key === p.id) ?? variantsOf(p)[0];
 
 /** Only what the product name or record actually states. */

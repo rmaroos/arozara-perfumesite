@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ProductGrid } from "@/components/ProductCard";
 import FilterBar, { type Field } from "@/components/FilterBar";
-import { variantsOf, defaultVariant } from "@/lib/product";
+import { variantsOf, defaultVariant, onSale } from "@/lib/product";
 import { BEST_SELLERS, BRANDS, CATEGORIES, COLLECTIONS, FAMILIES, NEW_ARRIVALS, PRODUCTS, type Product } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Shop" };
@@ -22,6 +22,7 @@ const SECTIONS: Group[] = [
     options: [
       { value: "new", label: "New Arrivals", match: (p) => NEW_ARRIVALS.includes(p) },
       { value: "best", label: "Best Sellers", match: (p) => BEST_SELLERS.includes(p) },
+      { value: "sale", label: "On Offer", match: onSale },
     ],
   },
 ];

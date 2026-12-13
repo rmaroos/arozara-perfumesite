@@ -46,6 +46,16 @@ export const FAMILIES = [
   { slug: "gourmand", label: "Gourmand", note: "Edible, soft and enveloping", tone: "linear-gradient(160deg,#c2a08f,#5d342c)" },
 ] as const;
 
+/** Cards in the home page offers collage: the first three sit on top, the last two are wider below.
+ *  Add a picture named offer-<slug> (jpg, png or webp) to /public/images and it fills its card. Say only what is true of the shop. */
+export const OFFERS = [
+  { slug: "discounts", title: "Special Offers & Discounts", cta: "Shop now", href: "/shop?list=sale" },
+  { slug: "campaigns", title: "Limited-Time Campaigns", cta: "Shop now", href: "/shop" },
+  { slug: "bundles", title: "Exclusive Bundles & Gift Sets", cta: "Shop now", href: "/shop" },
+  { slug: "delivery", title: "Free Delivery Promotions", cta: "Learn more", href: "/shipping" },
+  { slug: "arrivals", title: "New Arrivals", cta: "Shop now", href: "/shop?list=new" },
+] as const;
+
 export const COLLECTIONS = [
   { slug: "minimalist", label: "The Minimalist", note: "Quiet, clean scents that sit close to the skin." },
   { slug: "romantic", label: "The Romantic", note: "Soft florals made for slow evenings." },

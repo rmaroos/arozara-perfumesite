@@ -1,3 +1,5 @@
+import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import Reveal from "@/components/Reveal";
 
@@ -15,28 +17,85 @@ const ICONS = {
   support: <><path d="M7 10h34v24H22l-10 8v-8H7z" /><path className="a-dot" strokeWidth="4" d="M16 22h.1" /><path className="a-dot" strokeWidth="4" d="M24 22h.1" /><path className="a-dot" strokeWidth="4" d="M32 22h.1" /></>,
 };
 
+export type ShowcaseItem = { id: string; name: string; src: string; href: string };
 type Item = { icon: keyof typeof ICONS; title: string; text: ReactNode };
 
-export default function PromiseSection({ id, lead, items }: { id?: string; lead?: string; items: Item[] }) {
+
+/** A still round badge: double gold ring, text on the curve, the AROZARA wordmark in the middle. A file at /public/images/badge.* replaces it. */
+function Badge({ src }: { src?: string | null }) {
+  if (src) return <div className="promise-art emblem"><Image src={src} alt="AROZARA, genuine fragrances" fill sizes="(max-width: 900px) 70vw, 22vw" /></div>;
   return (
-    <section id={id} className="promise">
+    <div className="promise-art emblem" role="img" aria-label="AROZARA, genuine fragrances">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <radialGradient id="badge-fill" cx="50%" cy="38%" r="70%"><stop offset="0" stopColor="#fffaf2" /><stop offset="1" stopColor="#f3e0c2" /></radialGradient>
+          <path id="badge-top" d="M16 100A84 84 0 0 1 184 100" />
+          <path id="badge-bottom" d="M9 100A91 91 0 0 0 191 100" />
+        </defs>
+        <circle cx="100" cy="100" r="97" className="badge-ring" />
+        <circle cx="100" cy="100" r="79" className="badge-ring thin" />
+        <circle cx="100" cy="100" r="76" fill="url(#badge-fill)" className="badge-ring thin" />
+        <text><textPath href="#badge-top" startOffset="50%" textAnchor="middle">GENUINE FRAGRANCES</textPath></text>
+        <text><textPath href="#badge-bottom" startOffset="50%" textAnchor="middle">INDEPENDENT RETAILER</textPath></text>
+        <path d="M12 100l3.5-3.5L19 100l-3.5 3.5zM181 100l3.5-3.5 3.5 3.5-3.5 3.5z" className="badge-dot" />
+      </svg>
+      <span className="logo-crop emblem-logo">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/Arozara Logo.png" alt="" width={2172} height={724} />
+      </span>
+    </div>
+  );
+}
+
+/** A few real bottles from the shop, fanned out; transparent copies of the product photos. Each links to its product. */
+function Showcase({ items }: { items: ShowcaseItem[] }) {
+  return (
+    <div className="promise-art showcase">
+      {items.map((p, i) => (
+        <Link key={p.id} href={p.href} className={`show show-${i}`} aria-label={p.name}>
+          <Image src={p.src} alt="" fill sizes="(max-width: 900px) 45vw, 15vw" />
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+function Points({ items, className }: { items: Item[]; className?: string }) {
+  return (
+    <dl className={className}>
+      {items.map((item) => (
+        <div key={item.title}>
+          <span className="promise-icon" aria-hidden>
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{ICONS[item.icon]}</svg>
+          </span>
+          <dt>{item.title}</dt>
+          <dd>{item.text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** The points split either side of the centre: a photo (in an arch) if `image` is given, else the badge. Without `badge` or `image` they sit in one row. */
+export default function PromiseSection({ id, lead, items, image, cutout, showcase, badge }: { id?: string; lead?: string; items: Item[]; image?: string | null; cutout?: boolean; showcase?: ShowcaseItem[]; badge?: boolean | string | null }) {
+  const half = Math.ceil(items.length / 2);
+  const centred = !!(image || badge || showcase?.length);
+  return (
+    <section id={id} className={centred ? "promise has-image" : "promise"}>
       <Reveal>
-        <p className="eyebrow">Our Promise</p>
         <h2>Authenticity, Without Compromise.</h2>
         {lead && <p className="lead">{lead}</p>}
       </Reveal>
       <Reveal delay={120}>
-        <dl>
-          {items.map((item) => (
-            <div key={item.title}>
-              <span className="promise-icon" aria-hidden>
-                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{ICONS[item.icon]}</svg>
-              </span>
-              <dt>{item.title}</dt>
-              <dd>{item.text}</dd>
-            </div>
-          ))}
-        </dl>
+        {centred ? (
+          <div className="promise-stage">
+            <Points items={items.slice(0, half)} className="promise-col" />
+            {image ? <div className={cutout ? "promise-art cutout" : "promise-art framed"}><Image src={image} alt="" fill sizes="(max-width: 760px) 70vw, 28vw" /></div> : showcase?.length ? <Showcase items={showcase} /> : <Badge src={typeof badge === "string" ? badge : null} />}
+            <Points items={items.slice(half)} className="promise-col" />
+          </div>
+        ) : (
+          <Points items={items} />
+        )}
       </Reveal>
     </section>
   );

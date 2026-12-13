@@ -162,7 +162,6 @@ async function ProductView({ params }: Pick<PageProps<"/product/[id]">, "params"
           <Media id="story" alt="Perfume bottles on dark marble with rose petals and amber" fillParent sizes="(max-width: 760px) 100vw, 50vw" />
         </div>
         <div className="about-copy">
-          <p className="eyebrow">About the Fragrance</p>
           <h2 id="about-title">{p.name}</h2>
           {p.about ? (
             <>

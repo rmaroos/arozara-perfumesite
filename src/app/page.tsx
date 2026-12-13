@@ -9,10 +9,14 @@ import MoodPicker from "@/components/home/MoodPicker";
 import { ProductSection, SectionHead } from "@/components/home/Section";
 import Reviews from "@/components/home/Reviews";
 import Instagram from "@/components/home/Instagram";
+import Offers from "@/components/home/Offers";
 import { findImage } from "@/lib/images";
 import { BEST_SELLERS, BRANDS, CATEGORIES, COLLECTIONS, FAMILIES, NEW_ARRIVALS } from "@/lib/site";
 
 export default function Home() {
+  // promise.* is a transparent cut-out that stands free; promise-photo.* is a photo with a background and sits in an arch
+  const cutout = findImage("promise");
+  const promise = cutout ?? findImage("promise-photo");
   return (
     <main>
       <Hero />
@@ -33,7 +37,7 @@ export default function Home() {
       </section>
 
       <section className="section">
-        <SectionHead eyebrow="Shop by Category" title="Find your place to begin" />
+        <SectionHead title="Find your place to begin" />
         <div className="categories">
           {CATEGORIES.map((c, i) => (
             <Reveal key={c.slug} delay={i * 100}>
@@ -51,7 +55,7 @@ export default function Home() {
         </div>
       </section>
 
-      <ProductSection eyebrow="Most Loved" title="Best Sellers" href="/shop?list=best" items={BEST_SELLERS} />
+      <ProductSection title="Best Sellers" href="/shop?list=best" items={BEST_SELLERS} />
 
       <section className="editorial">
         <Reveal className="editorial-copy">
@@ -60,8 +64,10 @@ export default function Home() {
         </Reveal>
       </section>
 
+      <Offers />
+
       <section className="section">
-        <SectionHead eyebrow="Explore by Fragrance Family" title="Follow the notes you love" />
+        <SectionHead title="Follow the notes you love" />
         <div className="families">
           {FAMILIES.map((f, i) => {
             const photo = findImage(`family-${f.slug}`);
@@ -78,19 +84,24 @@ export default function Home() {
         </div>
       </section>
 
-      <ProductSection eyebrow="Just In" title="New Arrivals" href="/shop?list=new" items={NEW_ARRIVALS} />
+      <ProductSection title="New Arrivals" href="/shop?list=new" items={NEW_ARRIVALS} />
 
       <PromiseSection
+        showcase={BEST_SELLERS.slice(0, 3).flatMap((p) => { const src = findImage(p.image, "showcase"); return src ? [{ id: p.id, name: p.name, src, href: `/product/${p.id}` }] : []; })}
+        badge={findImage("badge") ?? true}
+        image={promise}
+        cutout={!!cutout}
         lead="We sell genuine fragrances from established houses, and we describe them plainly."
         items={[
           { icon: "genuine", title: "Genuine fragrances", text: "Original perfumes from their brands. No imitations presented as the real thing." },
           { icon: "details", title: "Transparent details", text: "Brand, size and price are shown as we have them, so you know what you are choosing." },
           { icon: "independent", title: "Independent retailer", text: "We curate across brands. Listing a brand does not mean we are affiliated with or authorised by it." },
+          { icon: "support", title: "Customer support", text: <>Questions about a bottle or an order? <Link href="/contact">Contact us</Link> and we will help.</> },
         ]}
       />
 
-      <section className="discovery">
-        <SectionHead eyebrow="Fragrance Discovery" title="Which one are you today?" />
+      <section id="discovery" className="discovery">
+        <SectionHead title="Which one are you today?" />
         <Reveal>
           <MoodPicker moods={COLLECTIONS.map((c) => ({ ...c, photo: findImage(c.slug, "Moods") }))} />
         </Reveal>
